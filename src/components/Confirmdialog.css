@@ -1,0 +1,97 @@
+.cdialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: overlay-in .15s ease;
+}
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.cdialog {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px 24px 20px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  animation: dialog-in .18s ease;
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: scale(.96) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cdialog__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cdialog__icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700;
+  flex-shrink: 0;
+}
+.cdialog__icon--danger { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+.cdialog__icon--info   { background: var(--info-bg);   color: var(--info-text);   border: 1px solid var(--info-border);   }
+
+.cdialog__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.cdialog__message {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 20px;
+  padding-left: 48px;
+}
+
+.cdialog__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.cdialog__btn {
+  padding: 8px 18px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all .14s;
+}
+
+.cdialog__btn--cancel {
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.cdialog__btn--cancel:hover { background: rgba(255,255,255,.08); color: var(--text-primary); }
+
+.cdialog__btn--danger {
+  background: #dc2626;
+  color: #fff;
+}
+.cdialog__btn--danger:hover { background: #b91c1c; }
+
+.cdialog__btn--confirm {
+  background: var(--indigo-500);
+  color: #fff;
+}
+.cdialog__btn--confirm:hover { background: var(--indigo-600); }
